@@ -1,0 +1,61 @@
+# Which CI checks each change needs. The changes job in ci.yml reads this file through
+# ci_scope.py, and tests/test_ci_scope.py checks it against the test sources, the workflow,
+# and mkdocs.yml, so a new reader of a mapped file cannot be left out silently.
+#
+# A file that matches a [[prose]] rule needs only that rule's checks: the test files in
+# `tests` and the jobs in `jobs`. A file that matches no rule is code and runs every job,
+# except that a job with `skip_for` skips when every code file matches that list. Patterns
+# use GitHub's filter syntax, and a leading ! takes back what earlier patterns matched.
+#
+# To map a new prose file, add a rule with every test file and job that reads it. A rule
+# with no tests and no jobs is prose that nothing reads, and its patterns must also be the
+# paths-ignore list in ci.yml, in the same order. To add a reader, add its test file to the
+# rule of each file it reads; the drift test fails until you do.
+
+# The job that runs the whole suite. When it runs, no test file runs on its own.
+suite = "test"
+
+[jobs.test]
+
+# The site build reads docs/ and mkdocs.yml, and imports osrforge through mkdocstrings and
+# the two tools/docs generators. It has no snippets, and nothing in it imports tests/,
+# typings/, or the other tools/ directories.
+[jobs.docs]
+skip_for = ["tests/**", "typings/**", "tools/**", "!tools/docs/**"]
+
+# Prose that no test, check, or site build reads. Two tests quote docs/spec.md's examples
+# inline and test_jn1_chain names tools/extract/README.md in a skip reason; none reads them.
+[[prose]]
+paths = [
+  "AGENTS.md",
+  "CLAUDE.md",
+  "README.md",
+  "CHANGELOG.md",
+  ".claude/**",
+  "tools/**/README.md",
+  "tools/eval/AUTHORING.md",
+  "docs/**/spec.md",
+  "docs/**/improvement-spec.md",
+  "docs/**/tracing-conventions.md",
+  "docs/**/phase-*-plan.md",
+  "docs/**/foundry-capabilities.md",
+]
+
+# The site: every published page and the config. test_ci_scope reads mkdocs.yml's
+# exclude_docs, which the ! patterns here must equal.
+[[prose]]
+paths = [
+  "mkdocs.yml",
+  "docs/**",
+  "!docs/**/spec.md",
+  "!docs/**/improvement-spec.md",
+  "!docs/**/tracing-conventions.md",
+  "!docs/**/phase-*-plan.md",
+  "!docs/**/foundry-capabilities.md",
+]
+jobs = ["docs"]
+tests = ["tests/test_ci_scope.py"]
+
+[[prose]]
+paths = ["docs/licensing.md"]
+tests = ["tests/test_map_images.py"]
