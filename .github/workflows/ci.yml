@@ -1,16 +1,134 @@
 # The test and docs jobs are duplicated into release.yml (a tag push triggers
 # no CI run, so the release re-runs the gate itself). When editing those jobs
-# here, mirror the change there by hand.
+# here, mirror the change there by hand. The path filters, the changes job, and the
+# needs and if lines that read it are CI-only and stay out of release.yml.
 
 name: CI
 
+# A change that touches only unpublished docs (prose that is not part of the Pages site)
+# runs no job at all, because GitHub skips the workflow when every changed file matches
+# paths-ignore. A change that touches published docs but no code runs only the docs build
+# and the Pages deployment; the changes job below decides that. Every other change runs
+# every job.
 on:
   push:
     branches: [main]
+    paths-ignore: &unpublished-docs
+      - AGENTS.md
+      - CLAUDE.md
+      - README.md
+      - CHANGELOG.md
+      - ".claude/**"
+      # The developer notes beside the tools, which nothing reads.
+      - "tools/**/README.md"
+      - tools/eval/AUTHORING.md
+      # The design documents that mkdocs.yml's exclude_docs keeps out of the site.
+      - "docs/**/spec.md"
+      - "docs/**/improvement-spec.md"
+      - "docs/**/tracing-conventions.md"
+      - "docs/**/phase-*-plan.md"
+      - "docs/**/foundry-capabilities.md"
   pull_request:
+    paths-ignore: *unpublished-docs
 
 jobs:
+  # Sets the output code to false when no changed file is code, which skips every job
+  # but the docs build. It fails safe: when the base commit is missing or the diff
+  # cannot be computed, it reports code and every job runs.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The full commit graph, so the pull request's base and the push's previous
+          # head are both present to diff against. The blob filter keeps it small.
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Classify the changed files
+        id: classify
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # UNPUBLISHED repeats the paths-ignore list at the top of this file, which is the list
+          # that stops the workflow; tests/test_ci_workflow.py checks that the two match.
+          # PUBLISHED holds the sources of the Pages site. A file in neither list is code.
+          # Patterns use GitHub's filter syntax: * stays within a directory, ** crosses them.
+          UNPUBLISHED=(
+            'AGENTS.md'
+            'CLAUDE.md'
+            'README.md'
+            'CHANGELOG.md'
+            '.claude/**'
+            'tools/**/README.md'
+            'tools/eval/AUTHORING.md'
+            'docs/**/spec.md'
+            'docs/**/improvement-spec.md'
+            'docs/**/tracing-conventions.md'
+            'docs/**/phase-*-plan.md'
+            'docs/**/foundry-capabilities.md'
+          )
+          PUBLISHED=(
+            'docs/**'
+            'mkdocs.yml'
+          )
+
+          matches() {
+            local path=$1 pattern re
+            shift
+            for pattern in "$@"; do
+              re=${pattern//./\\.}
+              re=${re//\*\*\//@DIRS@}
+              re=${re//\*\*/@ANY@}
+              re=${re//\*/[^/]*}
+              re=${re//@DIRS@/(.*/)?}
+              re=${re//@ANY@/.*}
+              [[ $path =~ ^${re}$ ]] && return 0
+            done
+            return 1
+          }
+
+          report() {
+            echo "$2"
+            echo "code=$1" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+
+          if [[ ! $BASE =~ ^[0-9a-f]{40}$ || $BASE =~ ^0+$ ]]; then
+            report true "No base commit to compare against ('$BASE'), so every job runs."
+          fi
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            report true "The base commit $BASE is not in the clone, so every job runs."
+          fi
+          if [[ $EVENT == push ]] && ! git merge-base --is-ancestor "$BASE" "$HEAD"; then
+            report true "The push rewrote history, so every job runs."
+          fi
+          changed=$(mktemp)
+          if ! git diff --no-renames --name-only -z "$BASE...$HEAD" > "$changed"; then
+            report true "git diff failed, so every job runs."
+          fi
+          if [[ ! -s $changed ]]; then
+            report true "The diff is empty, so every job runs."
+          fi
+          while IFS= read -r -d '' path; do
+            if matches "$path" "${UNPUBLISHED[@]}"; then
+              echo "unpublished docs: $path"
+            elif matches "$path" "${PUBLISHED[@]}"; then
+              echo "published docs: $path"
+            else
+              report true "code: $path, so every job runs."
+            fi
+          done < "$changed"
+          report false "No code changed, so only the docs build runs."
+
   test:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     strategy:
       fail-fast: false
       matrix:
@@ -32,6 +150,8 @@ jobs:
   # A docs build is platform-independent, so this job runs on ubuntu only; the
   # pytest matrix above covers both OSes.
   docs:
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +160,12 @@ jobs:
           python-version: "3.14"
       - run: uv sync --locked
       - run: uv run mkdocs build --strict
+      # The one test that reads a published page. When code changed, the test job runs
+      # it with the rest of the suite; when only docs changed, it runs here instead, so
+      # a docs-only change cannot break it unseen.
+      - name: Run the docs tests
+        if: needs.changes.outputs.code == 'false'
+        run: uv run pytest tests/test_map_images.py::test_licensing_attributes_the_map_images
       - name: Upload Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
