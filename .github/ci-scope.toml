@@ -22,6 +22,7 @@ suite = "test"
 # typings/, or the other tools/ directories.
 [jobs.docs]
 skip_for = ["tests/**", "typings/**", "tools/**", "!tools/docs/**"]
+roots = ["src/**", "tools/docs/**"]
 
 # Prose that no test, check, or site build reads. Two tests quote docs/spec.md's examples
 # inline and test_jn1_chain names tools/extract/README.md in a skip reason; none reads them.
