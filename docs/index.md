@@ -50,3 +50,4 @@ overrides edit is instant and reproducible.
   [testing model](contributing/testing.md) — the
   [glossary](reference/glossary.md) defines the terms of art along the way.
 - See how extraction quality is [measured, not vibed](evals.md).
+
