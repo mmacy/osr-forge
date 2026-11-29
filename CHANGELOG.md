@@ -23,13 +23,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- The PyPI keywords no longer include `old-school-essentials`, because the name is the publisher's Product Identity and does not belong in discovery terms.
-- The repository carries `LICENSE-OGL.md`, which reproduces the Open Game License and lists the test assets that record SRD monster names and statistics. The built packages contain none of them. The README and `docs/licensing.md` also say that a converted document contains the module publisher's text and is governed by that publisher's license.
+- The repository carries `LICENSE-OGL.md`, which reproduces the Open Game License and lists the test assets that record SRD monster names and statistics. The built packages contain none of them. `docs/licensing.md` also says that a converted document contains the module publisher's text and is governed by that publisher's license.
 - The credits for *JN1 The Chaotic Caves* and *JN2 The Monkey Isle* in `tests/assets/` now match each module's license page, and the design records no longer quote commercial module wording.
 
 ### Fixed
 
 - The answer-key sample app (`tools/answer_keys/sample_app.py`) saves a note added to a call that already has a verdict. Closing the note with Enter or Escape records that verdict again with the note, and the page says so. Before, the note was kept only until the page closed.
+
+## [0.2.1] - 2026-11-29
+
+This release was cut from the 0.2.0 tag and holds only these two changes.
+
+### Changed
+
+- The PyPI keywords no longer include `old-school-essentials`, because the name is the publisher's Product Identity and does not belong in discovery terms.
+- The README says that a converted document contains the module publisher's text and is governed by that publisher's license.
 
 ## [0.2.0] - 2026-10-05
 
@@ -211,6 +219,7 @@ additive-only within a schema version.
   tool files in the artifacts), fresh-venv install smoke on both OSes, and
   PyPI trusted publishing.
 
-[Unreleased]: https://github.com/mmacy/osr-forge/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mmacy/osr-forge/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/mmacy/osr-forge/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mmacy/osr-forge/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mmacy/osr-forge/releases/tag/v0.1.0
