@@ -8,6 +8,10 @@ that neither artifact contains any test asset, tool, fixture, or PDF.
 
 - osrlib's SRD data (Open Game Content under OGL 1.0a) stays in osrlib —
   osr-forge depends on it and never copies it.
+- Some test assets record SRD monster names and statistics, which are Open Game
+  Content. [`LICENSE-OGL.md`](https://github.com/mmacy/osr-forge/blob/main/LICENSE-OGL.md)
+  at the repository root reproduces the Open Game License and lists the files
+  that contain them. The wheel and sdist contain none of those files.
 - The repository's test assets (`tests/assets/`) and eval corpus
   (`tools/eval/corpus/`) document their provenance and license in place: an
   original CC0 mini-module authored for the repo, and structural facts derived
@@ -30,6 +34,16 @@ Both modules are copyright © 2009-2015, 2018-2024 J.D. Neal and published by th
 Each image is a map the module's PDF embeds, extracted without changes to its pixels and saved as PNG. The `maps.json` file in each directory lists the PDF page each image comes from.
 
 Other artwork in the modules belongs to its artists and isn't licensed. That's why neither PDF is committed, and why each map image was checked to contain only the map, its legend, its scale, and its compass before it was committed. Each module's README in `tests/assets/` records its source and license.
+
+## What your converted documents contain
+
+A converted `adventure.json` contains the module publisher's text: area
+descriptions close to verbatim, the introduction, and the module's stat blocks.
+That publisher's copyright and license govern the document, so keep a
+conversion for your own table unless the module's license lets you share it.
+
+The document also refers to SRD monsters and items by id. Those are Open Game
+Content that osrlib distributes under the Open Game License.
 
 ## What the fences do and don't bind
 

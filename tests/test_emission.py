@@ -400,23 +400,23 @@ class TestEmission:
 
     def test_forced_resolved_name_emits_over_the_pick(self):
         resolutions = MonsterResolutions(
-            resolutions={"primordial titan": MonsterResolution(template_id="normal_human", method="llm")}
+            resolutions={"stone colossus": MonsterResolution(template_id="normal_human", method="llm")}
         )
         replaced, emitted = emit_custom_templates(
-            resolutions, {"primordial titan": block()}, ("primordial titan",), (), CATALOG_IDS
+            resolutions, {"stone colossus": block()}, ("stone colossus",), (), CATALOG_IDS
         )
-        assert replaced.resolutions["primordial titan"].method == "custom"
-        assert "primordial titan" in emitted
+        assert replaced.resolutions["stone colossus"].method == "custom"
+        assert "stone colossus" in emitted
 
     def test_forced_name_with_unusable_block_drops_the_rejected_pick(self):
         resolutions = MonsterResolutions(
-            resolutions={"primordial titan": MonsterResolution(template_id="normal_human", method="llm")}
+            resolutions={"stone colossus": MonsterResolution(template_id="normal_human", method="llm")}
         )
         replaced, emitted = emit_custom_templates(
-            resolutions, {"primordial titan": block(ac=None)}, ("primordial titan",), (), CATALOG_IDS
+            resolutions, {"stone colossus": block(ac=None)}, ("stone colossus",), (), CATALOG_IDS
         )
         assert emitted == {}
-        assert replaced.resolutions["primordial titan"] == MonsterResolution(template_id=None, method="unresolved")
+        assert replaced.resolutions["stone colossus"] == MonsterResolution(template_id=None, method="unresolved")
 
 
 class TestTemplateOverrides:

@@ -4,6 +4,14 @@ The phase 0 Foundry capability spike's real module: *JN1 The Chaotic Caves*,
 Release 28, copyright © 2009–2015, 2018–2024 J.D. Neal, a
 [Basic Fantasy Role-Playing Game](https://www.basicfantasy.org) adventure.
 
+## Credits
+
+The module's license page (page 2 of the PDF) credits:
+
+- Cover art: Alexander Cook
+- Artwork: Tomas Arfert, William Beatty, Alexander Cook, John Fredericks, J. D. Neal, Erik Wilson, and Steve Zieser
+- Editing: Chris Gonnerman, Thomas Hoyt, James Lemon, Al Vetter, Zoso, and orbitalair
+
 ## License and what is committed
 
 The module's own license page (page 2 of the PDF) states:
@@ -109,10 +117,12 @@ When the PDF is present, `tests/test_map_images.py` also checks every image in `
 - The sole copyright holder, J.D. Neal, appears on the Basic Fantasy Project's
   [contributor consent list](https://www.basicfantasy.org/consent-list.html)
   (verified via the Wayback Machine snapshot of 2025-04-18; basicfantasy.org
-  itself sits behind a bot challenge). Credited text editors Tom Hoyt, James
-  Lemon, and Alan Vetter also appear. Credited artists Alexander Cook, Tomas
-  Arfert, Erik Wilson, and Steve Zieser do **not** appear — consistent with the
-  license page's artwork carve-out, and why no page carrying their work is
-  committed. Editors credited by forum handle ("Zoso", "orbitalair") are not on
-  the list; the license grant relied on here is the copyright holder's own
-  statement on the PDF's license page.
+  itself sits behind a bot challenge). Credited editors Tom Hoyt, James Lemon,
+  and Alan Vetter also appear, and so do credited artists John Fredericks and
+  Bill Beatty (the credits print "William Beatty"). Credited artists Alexander
+  Cook, Tomas Arfert, Erik Wilson, and Steve Zieser do **not** appear —
+  consistent with the license page's artwork carve-out, and why no page
+  carrying their work is committed. Credited editor Chris Gonnerman does not
+  appear by name, and the editors credited by forum handle ("Zoso",
+  "orbitalair") are not on the list; the license grant relied on here is the
+  copyright holder's own statement on the PDF's license page.

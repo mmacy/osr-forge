@@ -169,7 +169,7 @@ the committed board.
 
 Nothing derived from a retail module's text ever enters the repository — the
 truth file, the sidecar, and the workdir all stay in the owner's private
-corpus directory, and the committed BYOM scoreboard carries only aggregate
+corpus directory, and the BYOM scoreboard carries only aggregate
 counts and ratios (see `AGENTS.md` → Licensing). This is a permanent fence,
 not a deferral.
 

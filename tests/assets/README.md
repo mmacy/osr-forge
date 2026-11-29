@@ -4,6 +4,12 @@ Every asset in this directory documents its provenance and license here. Test
 assets live outside the built distribution — the osr-forge wheel ships no game
 content.
 
+Some assets record SRD monster names and statistics, which are Open Game
+Content under the Open Game License 1.0a. [`LICENSE-OGL.md`](../../LICENSE-OGL.md)
+at the repository root reproduces that license and lists the files that contain
+them. Everything else here is under the license its own section states: CC0 for
+the generated assets, and CC BY-SA 4.0 for the Basic Fantasy module excerpts.
+
 ## minimod/
 
 An original mini-module, *The Root Cellar of Old Wenna*, authored for this
@@ -28,8 +34,7 @@ repository as a test asset and dedicated to the public domain under
   the degenerate-read path. There is no
   `monsters` fixture and none is needed: minimod's whole encounter-name
   population resolves in the exact tier, so the monsters stage makes no model
-  call (the pipeline-replay test would fail loudly if it ever did). Until the
-  census fixture is recorded, the pipeline tests that replay the survey stage
+  call (the pipeline-replay test would fail loudly if it ever did).
 - `expected/` — the full-chain goldens the pipeline-replay test pins
   byte-for-byte: the stage caches (`survey.json`,
   `areas.<dungeon>.<level>.json`, `monsters.json`, `statblocks.json`,

@@ -2,6 +2,14 @@
 
 *JN2 The Monkey Isle*, Release 22, copyright © 2009-2015, 2018-2024 J.D. Neal, is a [Basic Fantasy Role-Playing Game](https://www.basicfantasy.org) adventure. It's the held-out member of the eval corpus (`tools/eval/corpus/jn2-monkey-isle/`). This directory contains its map images, for the tests of the stage that traces levels from printed maps.
 
+## Credits
+
+The module's license page (page 2 of the PDF) credits:
+
+- Editing: Chris Gonnerman, Ray Schmidt, and James Lemon
+- Cover art: Cameron Dominick
+- Artwork: J.D. Neal, Alexander Cook, John Fredericks, Cory "Shonuff" Gelnett, and Kevin Morton
+
 ## License and what is committed
 
 The module's own license page (page 2 of the PDF) states:
@@ -44,5 +52,5 @@ To check the committed images against a fresh extraction, place the exact source
 ## License verification record
 
 - The PDF's license page states CC BY-SA 4.0 for all textual materials, maps, floorplans, diagrams, charts, and forms (quoted above), with the artwork carve-out that keeps the as-published PDF out of this repository.
-- The license page credits the artwork to Cameron Dominick (cover), J.D. Neal, Alexander Cook, John Fredericks, Cory "Shonuff" Gelnett, and Kevin Morton. No page that contains their artwork is committed.
+- The license page's credits are listed under [Credits](#credits). No page that contains the credited artists' artwork is committed.
 - The corpus manifest (`tools/eval/corpus/jn2-monkey-isle/manifest.yaml`) records that the sole copyright holder, J.D. Neal, appears on the Basic Fantasy Project's [contributor consent list](https://www.basicfantasy.org/consent-list.html). The license grant relied on here is the copyright holder's own statement on the license page.

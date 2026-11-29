@@ -1,7 +1,7 @@
 # Owner sampling
 
 The human audit at the end of the truth-authoring pipeline: before a module's
-scores go on the committed BYOM scoreboard, the module's owner spot-checks the
+scores go on the BYOM scoreboard, the module's owner spot-checks the
 truth file against the printed module and records the result. This page
 explains what that check actually tests, why it has to be a human, and exactly
 how to do it. The full authoring discipline lives in
@@ -152,9 +152,9 @@ uv run tools/eval/run_eval.py report --byom   # see the refreshed board
 ```
 
 `publish` writes the module's entry — aggregate counts and ratios only,
-never module text — onto `tools/eval/byom-scoreboard.json`. Commit that
-file on a branch and open a PR like any other change; BYOM entries never
-gate a merge, so the PR is a record, not a gate.
+never module text — onto `tools/eval/byom-scoreboard.json`. The first run
+creates that file. Commit it on a branch and open a PR like any other
+change; BYOM entries never gate a merge, so the PR is a record, not a gate.
 
 **Discrepancy found** — fix the truth file against the printed page, then
 re-score before publishing. Scoring is deterministic and reads the cached
@@ -170,7 +170,7 @@ published numbers paired with the truth that produced them.
 
 ## What this buys
 
-- **Trustworthy published numbers.** The committed BYOM scoreboard's whole
+- **Trustworthy published numbers.** The BYOM scoreboard's whole
   value is that outsiders can believe it. Its trust story — independent
   instrument, adversarial verification, owner sample — is only as true as its
   weakest leg, and the sample is the leg that certifies the other two

@@ -86,7 +86,8 @@ differences, all pinned by phase 5:
   copies the module's scored entry — identity metadata, the run block, the
   `truth.yaml` hash recorded at score time (the yardstick pin), non-default
   settings knobs, and the metrics; aggregate counts and ratios only, never
-  module text — onto the committed BYOM board, `byom-scoreboard.json`.
+  module text — onto the BYOM board, `byom-scoreboard.json`. The first `publish`
+  run creates that file, and it is not committed yet.
   Publish refuses a module with no scored entry, a truth file edited since
   its entry was scored, a manifest without `truth_provenance`, an id
   colliding with a committed corpus member, or (on update) a title mismatch

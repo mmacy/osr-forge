@@ -343,8 +343,8 @@ class TruthProvenance(BaseModel):
     """How the module's truth file came to be trusted.
 
     The record `publish` requires before a module's numbers reach the
-    committed BYOM board: unverified truth can be scored locally all day, but
-    it cannot put numbers on the committed record. `instrument` is free text
+    BYOM board: unverified truth can be scored locally all day, but
+    it cannot put numbers on the published record. `instrument` is free text
     by design — the cross-instrument rule (`tools/eval/AUTHORING.md`) is a
     stated preference, not a gate, because enforcement is impossible and
     false assurance is worse than none.
@@ -914,7 +914,7 @@ class ByomEntry(BaseModel):
 
 
 class ByomScoreboard(BaseModel):
-    """The committed BYOM scoreboard: advisory, aggregate-only, owner-refreshed.
+    """The BYOM scoreboard: advisory, aggregate-only, owner-refreshed.
 
     Answers "how does it perform in general," not "may this PR merge" — the
     regression rule binds the corpus scoreboard, never this one. Entries
@@ -934,7 +934,7 @@ class ByomScoreboard(BaseModel):
 
 
 def load_byom_scoreboard(path: Path) -> ByomScoreboard:
-    """Load the committed BYOM scoreboard.
+    """Load the BYOM scoreboard.
 
     Args:
         path: The `byom-scoreboard.json` path.
@@ -965,7 +965,7 @@ def publish_module(
     current_truth_sha256: str,
     committed_ids: Collection[str],
 ) -> ByomScoreboard:
-    """Copy one private scoreboard entry onto the committed BYOM board.
+    """Copy one private scoreboard entry onto the BYOM board.
 
     The deliberate, outward-facing act, separate from scoring. The chain of
     custody holds because only scored entries are copied, scoring runs under
@@ -974,7 +974,7 @@ def publish_module(
     silently paired with stale metrics.
 
     Args:
-        board: The current committed BYOM board.
+        board: The current BYOM board.
         module_id: The private corpus module id to publish.
         manifest: The module's manifest (identity plus provenance).
         private_board: The private corpus's scoreboard.
