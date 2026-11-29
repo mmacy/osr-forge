@@ -581,7 +581,7 @@ class TestMatchFolding:
             ("nixies", "nixie"),
             ("necrotic oozes", "necrotic ooze"),
             ("lizard men", "lizard man"),
-            ("giant acid worms", "giant acid worm"),
+            ("giant cave worms", "giant cave worm"),
             ("kobold", "kobold"),
             ("lizard man", "lizard man"),
             ("boss", "boss"),
@@ -772,13 +772,13 @@ dungeons:
         areas:
           - key: "1"
             encounters:
-              - name: giant acid worm
+              - name: giant cave worm
 """
         )
         root = self._workdir(
             tmp_path,
-            (encounter("giant acid worms", count_fixed=2),),
-            {"giant acid worms": MonsterResolution(template_id=None, method="unresolved")},
+            (encounter("giant cave worms", count_fixed=2),),
+            {"giant cave worms": MonsterResolution(template_id=None, method="unresolved")},
         )
         metrics = score_workdir(root, truth)
         assert metrics.encounters.name_recall == 1.0

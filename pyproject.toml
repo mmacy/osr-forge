@@ -16,7 +16,9 @@ keywords = [
     "llm",
     "osrlib",
     "dungeon",
-    "old-school-essentials",
+    # No "old-school-essentials" here: PyPI keywords are a search surface, and the
+    # name is Product Identity under the SRD's own designation. Attribution belongs
+    # in the OGL section 15 notice, not in discovery terms.
 ]
 # Python :: 3.14 only — the version CI tests (osrlib's rule); no License ::
 # classifier beside the SPDX expression, per PEP 639.

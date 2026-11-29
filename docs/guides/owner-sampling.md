@@ -152,9 +152,9 @@ uv run tools/eval/run_eval.py report --byom   # see the refreshed board
 ```
 
 `publish` writes the module's entry — aggregate counts and ratios only,
-never module text — onto `tools/eval/byom-scoreboard.json`. Commit that
-file on a branch and open a PR like any other change; BYOM entries never
-gate a merge, so the PR is a record, not a gate.
+never module text — onto `tools/eval/byom-scoreboard.json`. The first run
+creates that file. Commit it on a branch and open a PR like any other
+change; BYOM entries never gate a merge, so the PR is a record, not a gate.
 
 **Discrepancy found** — fix the truth file against the printed page, then
 re-score before publishing. Scoring is deterministic and reads the cached

@@ -26,7 +26,7 @@ osrforge rerun assemble           # resume any stage through assemble
 
 The workdir-taking commands discover a missing `--workdir` on their own: the working directory when it is itself a workdir, else the unique `*.forge` directory within it (here, `./my-module.forge`) — several or none is a loud error, and an explicit `--workdir` always wins.
 
-Recording sessions and live verification runs are driven via `tools/extract/run_extraction.py` (see [tools/extract/README.md](tools/extract/README.md)); the on-demand eval harness — corpus, scorer, and scoreboard — lives in `tools/eval/` (see [tools/eval/README.md](tools/eval/README.md)). The harness also measures your own retail modules: a private corpus directory side-loads with `--corpus DIR` (integrity via a local hash sidecar, truth authored per [tools/eval/AUTHORING.md](tools/eval/AUTHORING.md)), and an explicit `publish` step copies aggregate-only scores — never module text — onto the committed BYOM scoreboard.
+Recording sessions and live verification runs are driven via `tools/extract/run_extraction.py` (see [tools/extract/README.md](tools/extract/README.md)); the on-demand eval harness — corpus, scorer, and scoreboard — lives in `tools/eval/` (see [tools/eval/README.md](tools/eval/README.md)). The harness also measures your own retail modules: a private corpus directory side-loads with `--corpus DIR` (integrity via a local hash sidecar, truth authored per [tools/eval/AUTHORING.md](tools/eval/AUTHORING.md)), and an explicit `publish` step copies aggregate-only scores — never module text — onto a BYOM scoreboard that the first `publish` run creates (it is not committed yet).
 
 ## The correction loop
 
@@ -89,6 +89,8 @@ The tracing stage's Claude provider reads `ANTHROPIC_API_KEY` and `OSRFORGE_CLAU
 
 ## Licensing
 
-Package code is MIT (see [LICENSE](LICENSE)). osr-forge ships no game content: osrlib's OGL data stays in osrlib, and test assets live under `tests/assets/` outside the built distribution, each with its provenance and license documented in [tests/assets/README.md](tests/assets/README.md).
+Package code is MIT (see [LICENSE](LICENSE)). osr-forge ships no game content: osrlib's OGL data stays in osrlib, and test assets live under `tests/assets/` outside the built distribution, each with its provenance and license documented in [tests/assets/README.md](tests/assets/README.md). Some test assets record SRD monster names and statistics, which are Open Game Content. [LICENSE-OGL.md](LICENSE-OGL.md) reproduces the Open Game License and lists the files that contain them, and the built packages contain none of them.
 
 These fences govern what this repository redistributes, not what you convert: bringing your own purchased, non-redistributable module is the primary use case. Conversion runs locally and everything derived from your module stays in your own workdir — nothing is shared unless you share it.
+
+A converted document contains the module publisher's text: area descriptions close to verbatim, the introduction, and the module's stat blocks. That publisher's copyright and license govern the document, so keep a conversion for your own table unless the module's license lets you share it. The document also refers to SRD monsters and items by id, and those are Open Game Content that osrlib distributes under the Open Game License.

@@ -113,8 +113,8 @@ uv run tools/eval/run_eval.py publish my-module --corpus ~/my-corpus
 uv run tools/eval/run_eval.py report --byom
 ```
 
-`publish` copies the module's scored entry onto the committed BYOM board
-(`tools/eval/byom-scoreboard.json`) — identity metadata, the run block, the
+`publish` copies the module's scored entry onto the BYOM board
+(`tools/eval/byom-scoreboard.json`, which the first `publish` run creates and which is not committed yet) — identity metadata, the run block, the
 truth-file hash, non-default settings knobs, and the metrics; aggregate
 counts and ratios only, never module text — and refuses a module without a
 scored entry or truth provenance (the authoring discipline in

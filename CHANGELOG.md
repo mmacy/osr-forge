@@ -21,6 +21,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The scorer's reachability walk is a public function, `walk` in `osrforge.tracing.score`: it steps onto floor across passable edges and doors and along a dungeon's own transitions and passages, never into water. The answer keys measure their prose joins and their reach from each entrance with it.
 - The scorer's edge universe is a public function, `edge_universe` in `osrforge.tracing.score`: the edges its edges family counts on a panel, those with floor or water on a side, optionally leaving out the edges that touch a partly-floor cell. The reading measurement counts its edges with it.
 
+### Changed
+
+- The PyPI keywords no longer include `old-school-essentials`, because the name is the publisher's Product Identity and does not belong in discovery terms.
+- The repository carries `LICENSE-OGL.md`, which reproduces the Open Game License and lists the test assets that record SRD monster names and statistics. The built packages contain none of them. The README and `docs/licensing.md` also say that a converted document contains the module publisher's text and is governed by that publisher's license.
+- The credits for *JN1 The Chaotic Caves* and *JN2 The Monkey Isle* in `tests/assets/` now match each module's license page, and the design records no longer quote commercial module wording.
+
 ### Fixed
 
 - The answer-key sample app (`tools/answer_keys/sample_app.py`) saves a note added to a call that already has a verdict. Closing the note with Enter or Escape records that verdict again with the note, and the page says so. Before, the note was kept only until the page closed.
