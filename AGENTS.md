@@ -58,4 +58,6 @@ The version lives in `pyproject.toml` alone and the bump procedure is: edit the 
 
 Package code is MIT. osr-forge ships no game content — osrlib's OGL data stays in osrlib, and the eval corpus references adventures by pointer + hash, never by bundled PDF.
 
+`LICENSE-OGL.md` covers the SRD monster names and statistics that some test assets record. Its header is osr-forge's own, and its license text, from the `DESIGNATION OF PRODUCT IDENTITY` heading line through `END OF LICENSE`, stays identical to the copy the installed osrlib ships. `tests/test_licensing.py` fails when the two differ.
+
 The fences bind the repo and the wheel, not users: converting a privately owned, non-redistributable module locally is the primary use case and must never be constrained by them. The design corollary: no pipeline feature may persist module text outside the user's workdir — anything that does (fixture recording) stays opt-in, developer-facing, and out of the conversion path. The BYOM measurement fence is the same rule applied to evals (`tools/eval/AUTHORING.md`): truth files, sidecars, and workdirs for retail modules stay in the owner's private corpus directory, and the committed BYOM scoreboard carries only aggregate counts and ratios — no retail-derived text ever enters the repository, permanently.
