@@ -6,6 +6,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-29
+
+### Changed
+
+- The PyPI keywords no longer include `old-school-essentials`, because the
+  name is the publisher's Product Identity and does not belong in discovery
+  terms.
+- The README says that a converted document contains the module publisher's
+  text and is governed by that publisher's license.
+
 ## [0.2.0] - 2026-10-05
 
 ### Added
@@ -186,6 +196,7 @@ additive-only within a schema version.
   tool files in the artifacts), fresh-venv install smoke on both OSes, and
   PyPI trusted publishing.
 
-[Unreleased]: https://github.com/mmacy/osr-forge/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mmacy/osr-forge/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/mmacy/osr-forge/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mmacy/osr-forge/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mmacy/osr-forge/releases/tag/v0.1.0
