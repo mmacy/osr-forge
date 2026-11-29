@@ -34,7 +34,7 @@ TABLES = load_encounter_tables()
 def make_index(
     areas: list[str],
     title: str = "The Example Barrow",
-    town_name: str = "Threshold",
+    town_name: str = "Startingdale",
     level_number: int = 1,
     description: str = "",
     services: list[str] | None = None,
@@ -513,7 +513,7 @@ class TestModuleDefaults:
     def test_stated_names_pass_through_unflagged(self):
         result = draft([make_area("1")])
         assert result.adventure.name == "The Example Barrow"
-        assert result.adventure.town.name == "Threshold"
+        assert result.adventure.town.name == "Startingdale"
         assert result.module_flags == ()
         assert result.adventure.description == ""
         assert result.adventure.hooks == ("A rumor.",)
