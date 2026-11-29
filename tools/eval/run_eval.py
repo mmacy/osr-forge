@@ -328,12 +328,12 @@ def build_parser() -> argparse.ArgumentParser:
     rescore_parser.set_defaults(handler=cmd_rescore)
 
     report_parser = subcommands.add_parser("report", help="render a corpus scoreboard (offline)")
-    report_parser.add_argument("--byom", action="store_true", help="render the committed BYOM scoreboard instead")
+    report_parser.add_argument("--byom", action="store_true", help="render the BYOM scoreboard instead")
     _add_corpus_option(report_parser)
     report_parser.set_defaults(handler=cmd_report)
 
     publish_parser = subcommands.add_parser(
-        "publish", help="copy a private corpus module's scored entry onto the committed BYOM scoreboard (offline)"
+        "publish", help="copy a private corpus module's scored entry onto the BYOM scoreboard (offline)"
     )
     publish_parser.add_argument("module_id", help="the private corpus module id")
     _add_corpus_option(publish_parser)
