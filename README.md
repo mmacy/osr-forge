@@ -90,3 +90,5 @@ The Azure AI Foundry adapter reads its connection from `OSRFORGE_FOUNDRY_*` envi
 Package code is MIT (see [LICENSE](LICENSE)). osr-forge ships no game content: osrlib's OGL data stays in osrlib, and test assets live under `tests/assets/` outside the built distribution, each with its provenance and license documented in [tests/assets/README.md](tests/assets/README.md).
 
 These fences govern what this repository redistributes, not what you convert: bringing your own purchased, non-redistributable module is the primary use case. Conversion runs locally and everything derived from your module stays in your own workdir — nothing is shared unless you share it.
+
+A converted document contains the module publisher's text: area descriptions close to verbatim, the introduction, and the module's stat blocks. That publisher's copyright and license govern the document, so keep a conversion for your own table unless the module's license lets you share it. The document also refers to SRD monsters and items by id, and those are Open Game Content that osrlib distributes under the Open Game License.
