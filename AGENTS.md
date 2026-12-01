@@ -43,6 +43,15 @@ A crash is a traceback from the CLI or from a pipeline stage on an input that os
 - A crash fix includes a test that reproduces the crash.
 - A release waits until the work already in flight is complete. When no other work is in flight or planned for the session, fix the crash and release at once, following the runbook in `.claude/skills/release/SKILL.md`.
 
+## Defects found along the way
+
+A defect you notice while working on something else is yours to handle, by fixing it or by filing it. Never leave it unrecorded.
+
+- Fix it in the current change only when all three hold: it's in a file the change already edits, someone who runs the converter couldn't observe the fix (it changes nothing in the documents it writes, its command line, or its reports, and needs no changelog bullet of its own), and the fix needs no review of its own.
+- Otherwise file an issue that says where the defect is and how to reproduce it, and name the issue in your report. Filing the issue is handling it.
+- In a review, a defect the branch introduced is fixed in the branch. A defect that `main` already has gets an issue, not a fix in the branch. A branch gets one fix round, and a second review checks only those fixes. Anything else it finds becomes an issue.
+- A crash is the exception, and "Crashes come first" above governs it.
+
 ## Releasing
 
 The version lives in `pyproject.toml` alone and the bump procedure is: edit the version, run `uv lock`, and nothing else — the goldens re-bless deliberately on version bumps per `tests/assets/README.md`. The full runbook — the annotated tag that drives `release.yml`, the machine-checked licensing fence in `check_dist.py`, the local dry run, recovery, and the 0.1.0 one-time setup provenance — is `.claude/skills/release/SKILL.md`.
