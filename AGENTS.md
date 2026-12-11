@@ -10,7 +10,7 @@ osr-forge is a standalone Python package and CLI that converts tabletop adventur
 
 ## Plans and branches
 
-The plans under `docs/phase-N-plan.md` are the record of phases already built. The worktree and pull request rules are in the suite guide at `../CLAUDE.md`.
+The plans under `docs/phase-N-plan.md` are the record of phases already built.
 
 Clean up after your own branches. When a pull request you opened merges, or you abandon its branch, remove the worktree you made for it with `git worktree remove`, delete the local branch with `git branch -D`, and delete the remote branch if GitHub has not already. Use `-D` rather than `-d`, because git reports a squash-merged branch as unmerged. Do this before you report the work finished. Leave alone any worktree or branch that you did not make, that has uncommitted changes, or whose pull request is still open.
 
